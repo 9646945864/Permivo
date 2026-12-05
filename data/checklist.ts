@@ -1022,6 +1022,22 @@ export const CHECKLIST: ChecklistItem[] = [
     status: "verified",
   },
 
+  {
+    id: "UN9",
+    jurisdiction: "union",
+    checkedOn: "2026-12-05",
+    group: "plans",
+    projects: ["deck", "addition", "garage"],
+    where: "outside",
+    title: "Show the setbacks your project must meet",
+    what: "The distance from the new work to each property line, checked against the county ordinance.",
+    why: "County zoning checks setbacks before the building permit. Setbacks must stay open except for the items the ordinance lists, such as decks and patios under 12 inches above grade or open porches projecting up to 4 feet.",
+    how: "Find your zoning district on the county GIS map. Addition or raised deck (12 inches or more above grade): keep it outside the house setbacks for your district (Table 5-2, for example 40 ft front and rear and 15 ft side in RA-40). Detached garage fully behind the house: at least 5 ft from the rear and side lines, plus 1 ft for each foot of height over 12 ft. Keep all buildings to 40% of the lot. Write the distances on the plot plan.",
+    sourceLabel: "Union County Unified Development Ordinance, Table 5-2, Section 35.020 and Table 100-1",
+    sourceUrl: "https://www.unioncountync.gov/home/showpublisheddocument/1224/638700480350370000",
+    status: "verified",
+  },
+
   // Trade work (electrical, plumbing, HVAC). Only facts already sourced elsewhere in Permivo.
   ...(["mecklenburg", "cabarrus", "catawba", "union"] as JurisdictionId[]).map(
     (jurisdiction): ChecklistItem => ({

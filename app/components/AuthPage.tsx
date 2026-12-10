@@ -3,7 +3,7 @@ import ToolHeader from "./ToolHeader";
 import { clerkConfigured } from "../../data/clerkConfig";
 
 // Shared layout for /sign-in and /sign-up. Clerk's form is loaded only when Clerk is set up.
-export default async function AuthPage({ mode }: { mode: "sign-in" | "sign-up" }) {
+export default async function AuthPage({ mode, clerkStep = false }: { mode: "sign-in" | "sign-up"; clerkStep?: boolean }) {
   const signIn = mode === "sign-in";
   let form: React.ReactNode = (
     <p className="mt-6 rounded-lg border border-orange-100 bg-white p-4 text-sm text-gray-700">
@@ -12,7 +12,12 @@ export default async function AuthPage({ mode }: { mode: "sign-in" | "sign-up" }
   );
   if (clerkConfigured()) {
     const { SignInForm, SignUpForm } = await import("./ClerkAuthForms");
-    form = <div className="mt-6 flex justify-center">{signIn ? <SignInForm /> : <SignUpForm />}</div>;
+    const { default: EmailFirstSignIn } = await import("./EmailFirstSignIn");
+    form = (
+      <div className="mt-6 flex justify-center">
+        {!signIn ? <SignUpForm /> : clerkStep ? <SignInForm /> : <EmailFirstSignIn />}
+      </div>
+    );
   }
   return (
     <main className="mx-auto max-w-2xl px-4 py-8">

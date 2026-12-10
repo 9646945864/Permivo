@@ -2,7 +2,8 @@
 
 import { useEffect, type ReactNode } from "react";
 import { identify } from "./analytics";
-import { SignInButton, SignOutButton, UserButton, useAuth } from "@clerk/nextjs";
+import Link from "next/link";
+import { SignOutButton, UserButton, useAuth } from "@clerk/nextjs";
 import { AuthCtx, useAuthInfo } from "./AuthState";
 
 // Only imported when Clerk keys are set. Must be rendered inside ClerkProvider.
@@ -32,10 +33,8 @@ export function ClerkControls() {
       </SignOutButton>
     </span>
   ) : (
-    <SignInButton mode="modal" forceRedirectUrl="/dashboard" signUpForceRedirectUrl="/dashboard">
-      <button type="button" className="rounded border border-orange-800 px-3 py-1 text-sm text-orange-800">
-        Sign in
-      </button>
-    </SignInButton>
+    <Link href="/sign-in" className="rounded border border-orange-800 px-3 py-1 text-sm text-orange-800">
+      Sign in
+    </Link>
   );
 }

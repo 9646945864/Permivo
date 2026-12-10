@@ -463,3 +463,19 @@ footer > span:last-child { display: flex; gap: 16px; }
 .gap-x-4 { column-gap: 1rem; }
 .bg-yellow-50 { background-color: #fefce8; }
 .text-yellow-950 { color: #422006; }
+
+/* ============ Sign-in form (email first, then password or emailed code) ============ */
+.block { display: block; }
+.max-w-sm { max-width: 24rem; }
+.p-6 { padding: 1.5rem; }
+.space-y-4 > * + * { margin-top: 1rem; }
+.text-center { text-align: center; }
+.tracking-widest { letter-spacing: 0.1em; }
+.border-red-200 { border-color: #fecaca; }
+.text-red-800 { color: #991b1b; }
+.focus\:outline-none:focus { outline: 2px solid transparent; outline-offset: 2px; }
+.focus\:border-orange-500:focus { border-color: #f97316; }
+.hover\:bg-orange-900:hover { background-color: #7c2d12; }
+.hover\:border-orange-500:hover { border-color: #f97316; }
+.disabled\:opacity-60:disabled { opacity: 0.6; }
+.justify-center { justify-content: center; }

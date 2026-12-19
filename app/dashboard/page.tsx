@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import ToolHeader from "../components/ToolHeader";
 import { useAuthInfo } from "../components/AuthState";
-import { usePlace } from "../components/PlaceSelector";
+import { jurisdictionFor, usePlace } from "../components/PlaceSelector";
 import { useSyncedState } from "../components/useSyncedState";
 import { DEFAULT_COUNTY, IDLE_DAYS, NEXT_MOVE, TRACKER_KEY, metrics, parsePermits, statedFor, type Permit } from "../components/trackerLogic";
 import { PROJECT_LABELS, type JurisdictionId, type Location, type ProjectType } from "../../data/rules";
@@ -50,7 +50,11 @@ export default function DashboardPage() {
   const avg = (nums: number[]) => (nums.length ? Math.round((nums.reduce((a, b) => a + b, 0) / nums.length) * 10) / 10 : null);
   const avgDays = avg(issued.map((r) => r.m.elapsed));
   const avgRounds = avg(rows.filter((r) => r.m.start).map((r) => r.m.rounds));
-  const shown = rows.filter((r) => (filter === "all" ? true : filter === "open" ? !r.m.issued : !!r.m.issued));
+  // Quiet permits first (longest wait on top), then other open ones, then issued.
+  const rank = (r: (typeof rows)[number]) => (r.m.issued ? 2 : r.m.idle !== null && r.m.idle >= IDLE_DAYS ? 0 : 1);
+  const shown = rows
+    .filter((r) => (filter === "all" ? true : filter === "open" ? !r.m.issued : !!r.m.issued))
+    .sort((a, b) => rank(a) - rank(b) || (b.m.idle ?? 0) - (a.m.idle ?? 0));
 
   // Checklist progress, per project type and location (that is how ticks are saved), for the chosen county.
   const progress = useMemo(() => {
@@ -146,6 +150,7 @@ export default function DashboardPage() {
           <ul className="mt-3 space-y-2">
             {shown.map(({ p, m }) => {
               const isOpen = openId === p.id;
+              const office = jurisdictionFor(p.county ?? DEFAULT_COUNTY);
               const last = m.ev.length ? m.ev[m.ev.length - 1].kind : null;
               const status = !m.start ? "No events yet" : m.issued ? `Issued in ${m.elapsed} days` : `Open ${m.elapsed} days`;
               const tone = m.issued ? "db-ok" : !m.start ? "db-muted" : "db-open";
@@ -184,6 +189,15 @@ export default function DashboardPage() {
                         <span>{m.rounds} comment {m.rounds === 1 ? "round" : "rounds"}</span>
                         <span>{m.hold} {m.hold === 1 ? "day" : "days"} on hold</span>
                       </p>
+                      {!m.issued && office && (
+                        <p className="mt-2 text-sm text-gray-700">
+                          <span className="font-medium">Permit office:</span>{" "}
+                          <a href={office.officeUrl} target="_blank" rel="noopener noreferrer" className="text-orange-800 underline">
+                            {office.officeLabel}
+                          </a>
+                          {office.officePhone ? `, ${office.officePhone}` : ""}
+                        </p>
+                      )}
                       <Link href="/tracker" className="mt-3 inline-block rounded border border-orange-800 px-3 py-1 text-sm text-orange-800">
                         Open in Track
                       </Link>

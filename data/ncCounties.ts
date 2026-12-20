@@ -1,5 +1,5 @@
 // North Carolina's 100 counties. Names only. No rules are implied for any county here.
-// Only places listed in JURISDICTIONS (data/rules.ts) with coverage "verified" have rules.
+// Only places listed in JURISDICTIONS (data/rules.ts) with coverage "verified" or "partial" have rules.
 export const NC_COUNTIES: string[] = [
   "Alamance","Alexander","Alleghany","Anson","Ashe","Avery","Beaufort","Bertie","Bladen","Brunswick",
   "Buncombe","Burke","Cabarrus","Caldwell","Camden","Carteret","Caswell","Catawba","Chatham","Cherokee",
@@ -12,6 +12,6 @@ export const NC_COUNTIES: string[] = [
   "Rutherford","Sampson","Scotland","Stanly","Stokes","Surry","Swain","Transylvania","Tyrrell","Union",
   "Vance","Wake","Warren","Washington","Watauga","Wayne","Wilkes","Wilson","Yadkin","Yancey",
 ];
-export const COVERED_COUNTIES = ["Mecklenburg", "Cabarrus", "Catawba", "Union"];
+export const COVERED_COUNTIES = ["Mecklenburg", "Cabarrus", "Catawba", "Union", "Gaston", "Iredell", "Lincoln", "Wake", "Johnston", "Guilford", "Durham", "Buncombe", "Pitt", "Robeson"];
 // Counties with verified office contacts and a few sourced facts, but no verified rules yet.
-export const DIRECTORY_COUNTIES = ["Robeson", "Wake", "Guilford", "Buncombe", "Durham", "Johnston", "Pitt", "Gaston", "Iredell", "Lincoln"];
+export const DIRECTORY_COUNTIES: string[] = [];
